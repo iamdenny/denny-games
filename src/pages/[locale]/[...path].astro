@@ -162,6 +162,12 @@ const label = (en: string, ko: string) => (locale === "ko" ? ko : en);
     <>
       <section class="home-intro">
         <h1>{text.title}</h1>
+        <p class="home-intro-copy">
+          {label(
+            `Play ${games.length} free browser games right here — no sign-up or install.`,
+            `가입·설치 없이 무료 웹게임 ${games.length}개를 브라우저에서 바로 플레이하세요.`,
+          )}
+        </p>
         <div class="home-actions">
           <a class="home-catalogue-link" href={`/${locale}/all/`}>
             {label(`All ${games.length} games`, `전체 ${games.length}개 게임`)}{" "}

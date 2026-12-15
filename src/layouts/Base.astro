@@ -31,6 +31,23 @@ const text = t(locale),
   base = "https://games.iamdenny.com";
 const route = root ? "/" : `/${locale}/${path ? path + "/" : ""}`;
 const alternate = (lang: string) => `${base}/${lang}/${path ? path + "/" : ""}`;
+// Sister services by the same maker. Template sites serve English at the
+// root and Korean under /ko/; Squishy Garden uses /ko/ and /en/.
+const sisterServices = [
+  { name: "DENNY/AI", href: "https://iamdenny.com/" },
+  {
+    name: locale === "ko" ? "말랑모아" : "Squishy Garden",
+    href: `https://squishy.iamdenny.com/${locale}/`,
+  },
+  ...["print", "daily", "compare", "bracket", "spin", "type"].map((slug) => ({
+    name: `Denny ${slug[0]!.toUpperCase()}${slug.slice(1)}`,
+    href: `https://${slug}.iamdenny.com/${locale === "ko" ? "ko/" : ""}`,
+  })),
+  {
+    name: "Everyday Tools",
+    href: `https://tools.iamdenny.com/${locale === "ko" ? "ko/" : ""}`,
+  },
+];
 ---
 
 <!doctype html>
@@ -321,6 +338,17 @@ const alternate = (lang: string) => `${base}/${lang}/${path ? path + "/" : ""}`;
               <a href={`/${locale}/${key}/`}>{text[key]}</a>
             ),
           )}
+        </nav>
+        <nav
+          class="sister-services"
+          aria-label={locale === "ko" ? "다른 Denny 서비스" : "More from Denny"}
+        >
+          <span>
+            {locale === "ko" ? "다른 Denny 서비스" : "More from Denny"}
+          </span>
+          {sisterServices.map((service) => (
+            <a href={service.href}>{service.name}</a>
+          ))}
         </nav>
         <small>
           © {new Date().getUTCFullYear()} Denny Games · {text.noAds}
