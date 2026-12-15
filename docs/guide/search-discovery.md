@@ -19,6 +19,12 @@ Add a locally playable five-stage Gonggi adaptation and bilingual rules guide, p
 
 Search phrases such as `공기놀이 게임`, `공기놀이 하는 법`, `무료 공깃돌 게임` and `Gonggi game` are measurement hypotheses, not volume-backed keywords. A public result sample on 2026-10-23 surfaced instructions and physical-play references without a clear dedicated browser game; this does not prove that no competitor exists. After crawl time, inspect authenticated Search Console query/page data by country, device, completed period, impressions, clicks, CTR and position. Do not claim rank, traffic or demand from the implementation or search sample.
 
+## Korean-default entry and traditional-game spotlight — 2026-12-16
+
+Root visits whose browser languages match neither Korean nor English now open `/ko/`, and the static root document leads with Korean copy and the live registry count while retaining English copy, both language buttons, the root canonical, reciprocal hreflang, root `x-default` and ownership tags ([ADR 0067](../adr/0067-korean-default-entry.md)). An explicit English browser preference still opens `/en/`; deep-page `x-default` still points at the English equivalent.
+
+The localized home now leads with featured quick play, the compact daily challenge and a Yutnori/Gonggi/Gomoku spotlight (player, rules-guide and traditional-games collection links) before editor picks, collection cards and category previews. Collection titles name Yutnori and Gonggi in both locales, and `guides/gomoku-rules` adds a bilingual Gomoku rules article beside the existing Yutnori, Gonggi and Jegichagi guides. Search phrases such as `윷놀이 게임`, `공기놀이 게임` and `오목 하는 법` remain measurement hypotheses; implementation alone does not prove indexing, ranking or traffic.
+
 ## Implemented surfaces
 
 - Complete catalogue: `/en/all/` and `/ko/all/`, with static 24-game numbered pages, exact registry coverage, explicit totals/ranges, native previous/next links, independent canonicals and visible-card CollectionPage/ItemList. Home previews and global All games links lead here.

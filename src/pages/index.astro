@@ -1,12 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
+import { games } from "../data/games";
 ---
 
 <Base
-  locale="en"
+  locale="ko"
   root
-  title="A quick break. A good game."
-  description="Free browser games in English and Korean, all playable on Denny Games. Browse the on-site arcade and use game search to find your next quick game."
+  title={`가입·설치 없이 무료 웹게임 ${games.length}개`}
+  description={`데니 게임즈에서 무료 웹게임 ${games.length}개를 바로 플레이하세요. 윷놀이·공기놀이·오목 같은 전통놀이와 보드게임도 한국어로 즐길 수 있어요. Play ${games.length} free browser games in Korean or English on Denny Games.`}
 >
   <script is:inline slot="head">
     const languages = navigator.languages?.length
@@ -15,27 +16,27 @@ import Base from "../layouts/Base.astro";
     const locale =
       languages
         .map((language) => language.toLowerCase().split("-")[0])
-        .find((language) => language === "ko" || language === "en") || "en";
+        .find((language) => language === "ko" || language === "en") || "ko";
     location.replace(`/${locale}/${location.search}${location.hash}`);
   </script>
   <section class="root-choice">
-    <p class="eyebrow">A QUICK BREAK. A GOOD GAME.</p>
+    <p class="eyebrow">잠깐의 여유, 바로 한 판.</p>
     <h1>
-      Your little
+      작은 오락실이
       <br />
-      arcade awaits.
+      기다리고 있어요.
     </h1>
     <p>
-      Free browser games. Pick your language.
+      가입·설치 없이 무료 웹게임 {games.length}개를 바로 플레이하세요.
       <br />
-      <span lang="ko">무료 웹게임을 언어별로 둘러보세요.</span>
+      <span lang="en">Free browser games. Pick your language.</span>
     </p>
     <div class="detail-actions">
-      <a class="button primary" href="/en/" lang="en">
-        Play in English ↗
-      </a>
-      <a class="button secondary" href="/ko/" lang="ko">
+      <a class="button primary" href="/ko/" lang="ko">
         한국어로 플레이 ↗
+      </a>
+      <a class="button secondary" href="/en/" lang="en">
+        Play in English ↗
       </a>
     </div>
   </section>

@@ -9,7 +9,7 @@ read_when:
 
 ## Status
 
-Accepted — 2026-10-12. Extends ADR 0003 for root entry behavior; its static language pairs, canonicals and indexing boundaries remain in force.
+Accepted — 2026-10-12. Extends ADR 0003 for root entry behavior; its static language pairs, canonicals and indexing boundaries remain in force. Amended by [ADR 0067](0067-korean-default-entry.md): the no-match fallback is Korean and the static root document is Korean-first; the ordered language match below is unchanged.
 
 ## Context
 

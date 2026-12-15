@@ -11,7 +11,7 @@ The shared player fits every immersive game surface by logical aspect ratio (ADR
 
 Astro generates real index.html routes for English and Korean. The locally playable game registry drives home, category pagination, detail pages, search indexes and sitemap; every published game has a local `/play/{id}/` route. External-host research records stay out of generated public routes until their code and assets are cleared and imported locally. No API server or database is required.
 
-The root page supplies an inline script through the Base layout's head slot to open the first supported browser language before rendering the selector. Explicit locale routes do not redirect. Root HTML retains bilingual fallback links and SEO/verification metadata. See [ADR 0019](adr/0019-browser-language-entry.md).
+The root page supplies an inline script through the Base layout's head slot to open the first supported browser language (Korean when neither Korean nor English matches) before rendering the selector. Explicit locale routes do not redirect. Root HTML is Korean-first and retains bilingual fallback links and SEO/verification metadata. See [ADR 0019](adr/0019-browser-language-entry.md) and [ADR 0067](adr/0067-korean-default-entry.md).
 
 ## Boundaries
 

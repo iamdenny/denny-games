@@ -180,7 +180,7 @@ export const collections: GameCollection[] = [
     ids: ["yutnori", "gonggi", "jegi-rally"],
     text: {
       en: {
-        title: "Free Korean traditional games",
+        title: "Free Yutnori and Gonggi · Korean traditional games",
         intro:
           "Try Yutnori, a 2–4 player same-device board game, Gonggi's five-stage stone challenge, or Jegi Rally's three rounds of footwork and timing. All three original adaptations run here in your browser, with no account or installation.",
         criteria:
@@ -190,7 +190,7 @@ export const collections: GameCollection[] = [
           "Yes. Play Yutnori with 2–4 people sharing one device, practice Gonggi's five stages, or try Jegi Rally's single-foot, alternating-feet and back-foot rounds. The games are hosted on Denny Games; progress stays in this browser.",
       },
       ko: {
-        title: "무료 한국 전통놀이 게임",
+        title: "윷놀이·공기놀이 무료 게임 · 한국 전통놀이",
         intro:
           "한 기기에서 2~4명이 즐기는 윷놀이, 다섯 단계 공기놀이, 발동작과 타이밍에 도전하는 제기 랠리를 만나보세요. 세 게임 모두 이 브라우저에서 실행되며 가입·설치가 필요 없어요.",
         criteria:

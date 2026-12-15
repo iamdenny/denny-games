@@ -325,6 +325,97 @@ export const articles: Record<string, Record<Locale, Article>> = {
       ],
     },
   },
+  "guides/gomoku-rules": {
+    en: {
+      title: "How to play Gomoku: freestyle rules, AI and two-player",
+      intro:
+        "Gomoku is a five-in-a-row board game played on the intersections of a 15×15 board. This guide explains the freestyle rules used on Denny Games, how the browser AI and same-device two-player modes work, and how to avoid accidental moves.",
+      sections: [
+        {
+          heading: "What are the rules of this Gomoku?",
+          paragraphs: [
+            "Mint moves first. Players alternate placing one stone on an empty intersection of the 15×15 board. The first player to connect five or more stones horizontally, vertically or diagonally wins.",
+            "This version uses freestyle rules: an overline of six or more stones also wins, and there are no forbidden moves such as the double-three or double-four restrictions used in Renju. If you play by Renju rules elsewhere, agree on the rule set before the first move.",
+          ],
+        },
+        {
+          heading: "How do AI and two-player modes work?",
+          paragraphs: [
+            "Before starting, choose the browser AI or two players taking turns on the same device. In AI mode you play Mint and the AI plays Coral; Easy, Normal and Hard change how much local search the AI performs, not an official rating. There are no online rooms or account sync.",
+            "Changing the mode or difficulty starts a fresh game. The board, mode and result are saved in this browser, so you can pause and continue later in the same browser profile.",
+          ],
+        },
+        {
+          heading: "How do I place a stone without mistakes?",
+          paragraphs: [
+            "With touch or a mouse, select an intersection to preview it and read the highlighted row and column, then select the same intersection again — or use Confirm move — to place the stone. Selecting a different intersection moves the preview.",
+            "With a keyboard, move the cursor with the arrow keys and preview or confirm with Enter or Space. The on-screen arrows in Settings offer the same selection controls. A standard gamepad mapping is implemented; physical controllers are still being checked.",
+          ],
+        },
+        {
+          heading: "What should a beginner watch for?",
+          paragraphs: [
+            "An open four — four stones with both ends empty — cannot be stopped, so answer an opponent's four immediately. A line with space at both ends gives you two ways to grow, which is usually stronger than a line blocked on one side.",
+            "Look for moves that defend and attack at once: blocking an opposing three while extending your own line keeps the initiative. Preview the coordinates before confirming on a small screen.",
+          ],
+        },
+      ],
+      links: [
+        { label: "Play Gomoku", href: "/en/play/gomoku/" },
+        {
+          label: "Compare classic board games",
+          href: "/en/collections/classic-board/",
+        },
+        { label: "Read the Yutnori rules", href: "/en/guides/yutnori-rules/" },
+      ],
+    },
+    ko: {
+      title: "오목 하는 법: 자유룰·금수·AI 대전 안내",
+      intro:
+        "오목은 15×15 바둑판의 교차점에 돌을 놓아 다섯 개를 먼저 연결하는 보드게임이에요. 데니 게임즈에서 사용하는 자유룰과 브라우저 AI·같은 기기 2인 대전, 잘못 두는 것을 줄이는 방법을 소개합니다.",
+      sections: [
+        {
+          heading: "이 오목은 어떤 규칙을 사용하나요?",
+          paragraphs: [
+            "민트가 먼저 둡니다. 15×15 판의 빈 교차점에 돌 하나씩 번갈아 놓고, 가로·세로·대각선으로 다섯 개 이상 먼저 연결한 쪽이 승리해요.",
+            "이 버전은 자유룰이에요. 여섯 개 이상 연결하는 장목도 승리로 인정하고, 렌주에서 쓰는 삼삼·사사 같은 금수는 적용하지 않아요. 다른 곳에서 금수 규칙으로 두는 분과 함께할 때는 시작 전에 규칙을 맞춰 보세요.",
+          ],
+        },
+        {
+          heading: "AI 대전과 2인 대전은 어떻게 하나요?",
+          paragraphs: [
+            "시작 전에 브라우저 AI 또는 같은 기기에서 번갈아 두는 2인 모드를 고르세요. AI 대전에서는 민트를 맡고 AI가 코랄을 둡니다. 쉬움·보통·어려움은 AI의 로컬 탐색량이 다른 난이도이며 공식 등급은 아니에요. 온라인 대전 방이나 계정 동기화는 없습니다.",
+            "방식이나 난이도를 바꾸면 새 대국이 시작돼요. 게임판·방식·결과는 이 브라우저에 저장되므로 같은 브라우저 프로필에서 일시정지 후 이어 할 수 있어요.",
+          ],
+        },
+        {
+          heading: "잘못 두는 것을 줄이려면 어떻게 하나요?",
+          paragraphs: [
+            "터치·마우스에서는 칸을 눌러 미리 보고 표시된 행·열을 확인한 뒤, 같은 칸을 한 번 더 누르거나 수 두기 버튼으로 확정하세요. 다른 칸을 누르면 미리보기가 그쪽으로 이동해요.",
+            "키보드에서는 방향키로 커서를 옮기고 Enter·Space로 미리보기와 확정을 합니다. 설정 안의 화면 방향 버튼으로도 같은 선택을 할 수 있어요. 표준 게임패드 매핑은 구현했지만 실제 패드에서는 아직 확인 중이에요.",
+          ],
+        },
+        {
+          heading: "처음 둘 때 무엇을 보면 좋을까요?",
+          paragraphs: [
+            "양끝이 모두 열린 네 돌은 막을 수 없으니 상대의 네 돌 연결은 바로 대응하세요. 양쪽에 공간이 있는 줄은 두 방향으로 키울 수 있어 한쪽이 막힌 줄보다 보통 강해요.",
+            "상대의 세 돌을 막으면서 내 연결도 늘리는 자리처럼 수비와 공격을 함께 하는 수를 찾아보세요. 작은 화면에서는 확정 전에 좌표를 한 번 더 확인하는 것이 좋아요.",
+          ],
+        },
+      ],
+      links: [
+        { label: "오목 시작하기", href: "/ko/play/gomoku/" },
+        {
+          label: "클래식 보드게임 모음 보기",
+          href: "/ko/collections/classic-board/",
+        },
+        {
+          label: "윷놀이 규칙과 말 이동 보기",
+          href: "/ko/guides/yutnori-rules/",
+        },
+      ],
+    },
+  },
   "guides/classic-board-games": {
     en: {
       title:
@@ -382,6 +473,7 @@ export const articles: Record<string, Record<Locale, Article>> = {
           href: "/en/collections/classic-board/",
         },
         { label: "Read the Yutnori rules", href: "/en/guides/yutnori-rules/" },
+        { label: "Read the Gomoku rules", href: "/en/guides/gomoku-rules/" },
         { label: "Browse all board games", href: "/en/category/board/" },
         {
           label: "Find solo board games",
@@ -450,6 +542,10 @@ export const articles: Record<string, Record<Locale, Article>> = {
         {
           label: "윷놀이 규칙과 말 이동 보기",
           href: "/ko/guides/yutnori-rules/",
+        },
+        {
+          label: "오목 하는 법과 자유룰 보기",
+          href: "/ko/guides/gomoku-rules/",
         },
         { label: "보드게임 전체 보기", href: "/ko/category/board/" },
         {
@@ -1146,6 +1242,7 @@ export const guidePaths = [
   "guides/gonggi-rules",
   "guides/jegichagi-rules",
   "guides/yutnori-rules",
+  "guides/gomoku-rules",
   "guides/classic-board-games",
   "guides/test-your-device",
   "guides/open-browser-games",

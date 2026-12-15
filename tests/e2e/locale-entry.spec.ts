@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 for (const [browserLocale, destination] of [
   ["ko-KR", "ko"],
   ["en-US", "en"],
-  ["ja-JP", "en"],
+  ["ja-JP", "ko"],
 ] as const) {
   test(`root opens ${destination} for ${browserLocale}`, async ({
     browser,
@@ -24,7 +24,7 @@ for (const [languages, language, destination] of [
   [["en-GB", "ko-KR"], "en-GB", "en"],
   [["KO-KR"], "KO-KR", "ko"],
   [[], "ko-KR", "ko"],
-  [[], "", "en"],
+  [[], "", "ko"],
 ] as const) {
   test(`root preference ${JSON.stringify(languages)} / ${language}`, async ({
     page,

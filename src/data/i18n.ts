@@ -49,7 +49,7 @@ export const copy = {
     pad: "Gamepad mapping",
     externalLabel: "External host",
     externalPlay: "Play on external site",
-    unverified: "Physical devices unverified",
+    unverified: "Physical-device check pending",
     pause: "Pause",
     resume: "Resume",
     start: "Start game",
@@ -92,7 +92,7 @@ export const copy = {
     noAds:
       "Free to play. Pages may contain disclosed affiliate links; Google ads are inactive.",
     deviceNotice:
-      "Touch and keyboard controls are implemented. Physical phones, controllers and Tesla browsers await device testing.",
+      "Touch and keyboard controls are ready to play in your browser. Physical phones, controllers and Tesla browsers are still being checked, so results may vary by device.",
     back: "Back to games",
     results: "results",
     sort: "Sort",
@@ -163,7 +163,7 @@ export const copy = {
     pad: "게임패드 매핑",
     externalLabel: "외부 호스트",
     externalPlay: "외부 사이트에서 플레이",
-    unverified: "실기기 미검증",
+    unverified: "실기기 확인 중",
     pause: "일시정지",
     resume: "계속하기",
     start: "게임 시작",
@@ -207,7 +207,7 @@ export const copy = {
     noAds:
       "무료 플레이 · 제휴 링크가 포함될 수 있으며 Google 광고는 비활성 상태입니다.",
     deviceNotice:
-      "터치·키보드 조작을 구현했습니다. 실제 휴대폰·패드·테슬라 브라우저는 기기 검증을 기다리고 있습니다.",
+      "브라우저에서 바로 플레이할 수 있게 터치·키보드 조작을 준비했어요. 실제 휴대폰·패드·테슬라 브라우저에서는 아직 확인 중이라 기기에 따라 다를 수 있어요.",
     back: "게임 목록으로",
     results: "개 결과",
     sort: "정렬",
