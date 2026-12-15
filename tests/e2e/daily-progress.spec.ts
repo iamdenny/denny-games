@@ -112,7 +112,7 @@ for (const locale of ["en", "ko"]) {
         : /daily challenge · Denny Games$/,
     );
     expect(shared.url).toBe(
-      `https://games.iamdenny.com/${locale}/play/circuit-loop/?daily=1&stage=1`,
+      `https://games.iamdenny.com/${locale}/play/circuit-loop/?daily=1&stage=1&shared=1`,
     );
     const localLaunch = new URL(shared.url!);
     await page.goto(localLaunch.pathname + localLaunch.search);
@@ -200,7 +200,9 @@ test("static daily links work without JavaScript and denied storage stays usable
   ).toBeHidden();
   await expect(
     staticPage.locator('[data-daily-card="2048"] [data-share-url]'),
-  ).toHaveValue("https://games.iamdenny.com/en/play/2048/?daily=1&stage=1");
+  ).toHaveValue(
+    "https://games.iamdenny.com/en/play/2048/?daily=1&stage=1&shared=1",
+  );
   const shareFallback = staticPage.locator(
     '[data-daily-card="2048"] [data-share-fallback] summary',
   );

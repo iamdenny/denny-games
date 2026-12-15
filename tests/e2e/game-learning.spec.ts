@@ -28,7 +28,7 @@ test("beginner links and worked examples are readable without JavaScript in both
     await expect(page.locator("[data-share-button]")).toBeHidden();
     await page.locator("[data-share-fallback] summary").click();
     await expect(page.locator("[data-share-url]")).toHaveValue(
-      `https://games.iamdenny.com/${locale}/games/2048/`,
+      `https://games.iamdenny.com/${locale}/games/2048/?shared=1`,
     );
     await page.goto(`/${locale}/games/gomoku/#learn`);
     await expect(page.locator(".gomoku-example figcaption")).toBeVisible();
@@ -46,7 +46,7 @@ test("beginner links and worked examples are readable without JavaScript in both
   await context.close();
 });
 
-test("sharing sends only the canonical landing URL and blocks duplicate clicks", async ({
+test("sharing sends only the marked canonical landing URL and blocks duplicate clicks", async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -74,7 +74,7 @@ test("sharing sends only the canonical landing URL and blocks duplicate clicks",
   const data = await page.evaluate(
     () => (window as unknown as { shared: ShareData }).shared,
   );
-  expect(data.url).toBe("https://games.iamdenny.com/ko/games/2048/");
+  expect(data.url).toBe("https://games.iamdenny.com/ko/games/2048/?shared=1");
   expect(data.title).toBe("2048 · Denny Games");
   expect(data.text).toBeUndefined();
   await expect(button).toBeEnabled();
@@ -111,7 +111,7 @@ for (const mode of ["no-share", "rejected", "cancelled", "blocked"] as const) {
     if (mode === "blocked") {
       await expect(page.locator("[data-share-url]")).toBeFocused();
       await expect(page.locator("[data-share-url]")).toHaveValue(
-        "https://games.iamdenny.com/en/collections/classic-board/",
+        "https://games.iamdenny.com/en/collections/classic-board/?shared=1",
       );
       await expect(page.locator("[data-share-status]")).toHaveText(
         "Copy the address below.",
@@ -134,7 +134,9 @@ for (const mode of ["no-share", "rejected", "cancelled", "blocked"] as const) {
         await page.evaluate(
           () => (window as unknown as { copied: string }).copied,
         ),
-      ).toBe("https://games.iamdenny.com/en/collections/classic-board/");
+      ).toBe(
+        "https://games.iamdenny.com/en/collections/classic-board/?shared=1",
+      );
     }
     await expect(page.locator("[data-share-button]")).toBeEnabled();
   });
