@@ -127,3 +127,38 @@ export function recordDailyRound(
   write("daily-rounds", serializeHistory(history, date));
   return true;
 }
+
+export type DailyShareEntry = { id: string; version: number; title: string };
+
+/**
+ * Spoiler-free result text for sharing today's challenge: a completion
+ * pattern, per-game best scores the player chose to share, and the daily
+ * page address (marked shared=1 so arrivals can be told apart in analytics).
+ */
+export function dailyShareText(
+  locale: Locale,
+  date: string,
+  entries: DailyShareEntry[],
+  rounds: DailyRounds,
+  url: string,
+): string {
+  const ko = locale === "ko";
+  const done = entries.map(
+    ({ id, version }) => rounds[id]?.version === version,
+  );
+  const complete = done.filter(Boolean).length;
+  const lines = entries.map(({ id, title }, index) => {
+    const record = done[index] ? rounds[id] : undefined;
+    return record
+      ? `🟩 ${title} ${Math.floor(record.score).toLocaleString(locale)}${ko ? "점" : ""}`
+      : `⬜ ${title}`;
+  });
+  return [
+    ko
+      ? `데니 게임즈 오늘의 도전 ${date} · ${complete}/${entries.length} 완료`
+      : `Denny Games daily challenge ${date} · ${complete}/${entries.length} complete`,
+    done.map((value) => (value ? "🟩" : "⬜")).join(""),
+    ...lines,
+    url,
+  ].join("\n");
+}

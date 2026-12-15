@@ -24,7 +24,7 @@ const entries = dailyGameIds.flatMap((id) =>
     class:list={["daily-board", { compact }]}
     data-daily-board
     data-entries={JSON.stringify(
-      entries.map(({ id, version }) => ({ id, version })),
+      entries.map(({ id, version, text }) => ({ id, version, title: text[locale].title })),
     )}
     aria-label={ko ? "오늘의 도전 진행" : "Daily challenge progress"}
   >
@@ -57,6 +57,12 @@ const entries = dailyGameIds.flatMap((id) =>
             ? "승패와 관계없이 한 판을 마치면 완료로 표시해요. 최근 7일 완료 기록은 이 브라우저에만 저장돼요. UTC 00시(한국 오전 9시)에 새 도전이 열려요."
             : "Finish a round, win or lose, to mark it complete. Your seven-day completion history is saved in this browser only. New challenges open at 00:00 UTC (09:00 in Korea)."}
         </p>
+      </div>
+      <div class="daily-share">
+        <button type="button" class="button" data-daily-share hidden>
+          {ko ? "오늘 결과 공유" : "Share today's result"} ↗
+        </button>
+        <span role="status" aria-live="polite" data-daily-share-status></span>
       </div>
       {compact && (
         <a class="button primary" href={`/${locale}/daily/`}>
@@ -173,6 +179,18 @@ const entries = dailyGameIds.flatMap((id) =>
   :global(.history-count) {
     font-weight: 800;
     font-variant-numeric: tabular-nums;
+  }
+  .daily-share {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+  }
+  .daily-share button {
+    min-height: 48px;
+  }
+  .daily-share [role="status"] {
+    font-size: 13px;
+    white-space: pre-wrap;
   }
   .daily-overview > a {
     flex-shrink: 0;

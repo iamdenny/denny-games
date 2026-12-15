@@ -84,6 +84,20 @@ function startAnalytics(): void {
     allow_ad_personalization_signals: false,
   });
 
+  // Arrivals through a shared link carry shared=1 (see ShareLink). Only the
+  // fact of arrival and the sanitized path are recorded, never query values.
+  if (new URLSearchParams(location.search).get("shared") === "1") {
+    const game = location.pathname.match(
+      /^\/(?:en|ko)\/play\/([a-z0-9-]{1,80})\/$/,
+    )?.[1];
+    win.gtag("event", "shared_link_open", {
+      send_to: measurementId,
+      ...(game ? { game_id: game } : {}),
+      page_location: `${location.origin}${location.pathname}`,
+      page_referrer: sanitizedReferrer(),
+    });
+  }
+
   if (
     location.protocol === "https:" &&
     location.hostname === "games.iamdenny.com"

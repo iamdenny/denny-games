@@ -7,12 +7,14 @@ const { locale, url, title, buttonLabel } = Astro.props as {
   buttonLabel?: string;
 };
 const ko = locale === "ko";
+// Mark shared arrivals so analytics can tell them from direct visits.
+const sharedUrl = url + (url.includes("?") ? "&" : "?") + "shared=1";
 ---
 
 <div
   class="share-link"
   data-share-link
-  data-url={url}
+  data-url={sharedUrl}
   data-title={title}
   data-locale={locale}
 >
@@ -26,7 +28,7 @@ const ko = locale === "ko";
       <span>
         {ko ? "이 링크를 복사해서 공유하세요" : "Copy this link to share"}
       </span>
-      <input type="url" readonly value={url} data-share-url />
+      <input type="url" readonly value={sharedUrl} data-share-url />
     </label>
   </details>
 </div>

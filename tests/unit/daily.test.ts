@@ -3,6 +3,7 @@ import {
   dailyHistory,
   dailyRounds,
   recordDailyRound,
+  dailyShareText,
 } from "../../src/lib/daily";
 import { dailySeed } from "../../src/lib/random";
 import { read, write } from "../../src/lib/storage";
@@ -128,5 +129,41 @@ describe("completed daily rounds", () => {
       if (original) Object.defineProperty(globalThis, "localStorage", original);
       else Reflect.deleteProperty(globalThis, "localStorage");
     }
+  });
+});
+
+describe("daily result share text", () => {
+  const entries = [
+    { id: "circuit-loop", version: 1, title: "서킷 루프" },
+    { id: "orbit-break", version: 1, title: "오빗 브레이크" },
+    { id: "2048", version: 1, title: "2048" },
+  ];
+  it("shows the completion pattern, scores and shared address", () => {
+    const text = dailyShareText(
+      "ko",
+      "2026-12-15",
+      entries,
+      {
+        "circuit-loop": { version: 1, score: 1234.9 },
+        "2048": { version: 1, score: 50 },
+      },
+      "https://games.iamdenny.com/ko/daily/?shared=1",
+    );
+    expect(text).toContain("2026-12-15 · 2/3 완료");
+    expect(text).toContain("🟩⬜🟩");
+    expect(text).toContain("🟩 서킷 루프 1,234점");
+    expect(text).toContain("⬜ 오빗 브레이크");
+    expect(text).toContain("https://games.iamdenny.com/ko/daily/?shared=1");
+  });
+  it("ignores records from another rule version", () => {
+    const text = dailyShareText(
+      "en",
+      "2026-12-15",
+      entries,
+      { "2048": { version: 2, score: 50 } },
+      "https://games.iamdenny.com/en/daily/?shared=1",
+    );
+    expect(text).toContain("0/3 complete");
+    expect(text).toContain("⬜⬜⬜");
   });
 });

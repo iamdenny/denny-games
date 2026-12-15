@@ -1,4 +1,9 @@
-import { dailyHistory, dailyRounds, utcDay } from "../lib/daily";
+import {
+  dailyHistory,
+  dailyRounds,
+  dailyShareText,
+  utcDay,
+} from "../lib/daily";
 const locale = document.documentElement.lang === "ko" ? "ko" : "en";
 const ko = locale === "ko";
 for (const root of document.querySelectorAll<HTMLElement>(
@@ -7,6 +12,7 @@ for (const root of document.querySelectorAll<HTMLElement>(
   const entries = JSON.parse(root.dataset.entries!) as {
     id: string;
     version: number;
+    title: string;
   }[];
   let renderedDay = "";
   const render = () => {
@@ -98,6 +104,47 @@ for (const root of document.querySelectorAll<HTMLElement>(
           : "Daily challenge ↗";
     }
   };
+  const shareButton =
+    root.querySelector<HTMLButtonElement>("[data-daily-share]");
+  const shareStatus = root.querySelector<HTMLElement>(
+    "[data-daily-share-status]",
+  );
+  if (shareButton && shareStatus) {
+    shareButton.hidden = false;
+    shareButton.addEventListener("click", async () => {
+      const text = dailyShareText(
+        locale,
+        utcDay(),
+        entries,
+        dailyRounds(),
+        `${location.origin}/${locale}/daily/?shared=1`,
+      );
+      shareStatus.textContent = "";
+      if (navigator.share) {
+        try {
+          await navigator.share({ text });
+          shareStatus.textContent = ko
+            ? "공유 창을 열었습니다."
+            : "Share sheet opened.";
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "AbortError")
+            return;
+        }
+      }
+      try {
+        if (!navigator.clipboard?.writeText)
+          throw Error("clipboard-unavailable");
+        await navigator.clipboard.writeText(text);
+        shareStatus.textContent = ko
+          ? "결과를 복사했습니다."
+          : "Result copied.";
+      } catch {
+        // Leave the text visible so it can be copied by hand.
+        shareStatus.textContent = text;
+      }
+    });
+  }
   render();
   window.addEventListener("pageshow", render);
   window.addEventListener("storage", render);
