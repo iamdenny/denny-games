@@ -25,7 +25,7 @@ test("public descriptions and search controls promise on-site play", async ({
   const root = await request.get("/");
   const rootHtml = await root.text();
   expect(rootHtml).toMatch(
-    /name="description" content="[^"]*all playable on Denny Games/,
+    /name="description" content="데니 게임즈에서 무료 웹게임 \d+개를 바로 플레이하세요/,
   );
 
   for (const locale of ["en", "ko"] as const) {
